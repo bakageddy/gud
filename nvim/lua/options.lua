@@ -47,7 +47,6 @@ vim.o.hlsearch = false
 vim.o.completeopt = "menu,menuone,noinsert"
 
 -- misc
-vim.o.lazyredraw = true
 vim.o.hidden = true
 vim.o.backspace = "indent,eol,start"
 vim.o.clipboard = "unnamedplus"

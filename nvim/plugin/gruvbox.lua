@@ -50,6 +50,13 @@ gruvbox.setup {
 		DiffAdd = { fg = gruvbox.palette.dark0_hard, bg = gruvbox.palette.bright_green },
 		DiffChange = { fg = gruvbox.palette.dark0_hard, bg = gruvbox.palette.bright_yellow },
 		DiffDelete = { fg = gruvbox.palette.dark0_hard, bg = gruvbox.palette.bright_red },
+		-- markdown headings, org-mode style: colour per level, no background
+		RenderMarkdownH1 = { fg = gruvbox.palette.bright_orange, bold = true, underline = true },
+		RenderMarkdownH2 = { fg = gruvbox.palette.bright_yellow, bold = true },
+		RenderMarkdownH3 = { fg = gruvbox.palette.bright_green, bold = true },
+		RenderMarkdownH4 = { fg = gruvbox.palette.bright_aqua, bold = true },
+		RenderMarkdownH5 = { fg = gruvbox.palette.bright_blue, bold = true },
+		RenderMarkdownH6 = { fg = gruvbox.palette.bright_purple, bold = true },
 	}
 }
 

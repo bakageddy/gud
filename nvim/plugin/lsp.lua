@@ -5,22 +5,35 @@ vim.pack.add({
 	"https://github.com/mason-org/mason-lspconfig.nvim",
 	"https://github.com/L3MON4D3/LuaSnip",
 	"https://github.com/folke/lazydev.nvim",
-
-	"https://github.com/nvimtools/none-ls.nvim"
+	"https://github.com/stevearc/conform.nvim",
 })
 
 -- local lspconfig = require("lspconfig")
 local cmp = require("blink.cmp")
 -- local lsp_capibilities = cmp.get_lsp_capabilities()
 local _ = require("lazydev").setup()
-local null_ls = require("null-ls")
 
-null_ls.setup({
-	sources = {
-		null_ls.builtins.formatting.prettierd,
-		null_ls.builtins.formatting.sql_formatter,
-	}
+-- formatting: external formatters per filetype, LSP formatting as fallback.
+-- markdown prose is left alone; "injected" formats only the fenced code blocks
+-- (```sql, ```json, ...) using the formatter for that block's language.
+local conform = require("conform")
+conform.setup({
+	formatters_by_ft = {
+		sql = { "sql_formatter" },
+		javascript = { "prettierd" },
+		typescript = { "prettierd" },
+		javascriptreact = { "prettierd" },
+		typescriptreact = { "prettierd" },
+		svelte = { "prettierd" },
+		html = { "prettierd" },
+		css = { "prettierd" },
+		json = { "prettierd" },
+		yaml = { "prettierd" },
+		markdown = { "injected" },
+	},
+	default_format_opts = { lsp_format = "fallback" },
 })
+vim.keymap.set({ "n", "x" }, "<leader>ff", function() conform.format({ async = true }) end, { desc = "Format buffer" })
 
 
 cmp.setup({
@@ -47,7 +60,7 @@ cmp.setup({
 		preset = 'luasnip'
 	},
 	fuzzy = {
-		implementation = 'lua'
+		implementation = 'prefer_rust_with_warning'
 	}
 })
 
@@ -59,21 +72,11 @@ require("mason-lspconfig").setup({
 		"rust_analyzer",
 		"lua_ls",
 	},
-	handlers = {
-		function(server_name)
-			if (server_name == 'jdlts') then
-				config[server_name].setup({
-					init_options = {
-						bundles = '/home/dinesh-24010/Projects/Work/jars/'
-					}
-				})
-			end
-			config[server_name].setup({
-				capabilities = vim.lsp.protocol.make_client_capabilities,
-			})
-		end,
-	}
 });
+-- automatic_enable calls vim.lsp.enable() for every installed server, and
+-- blink.cmp adds its completion capabilities to all servers by itself.
+-- Per-server settings go in vim.lsp.config, e.g.:
+-- vim.lsp.config("lua_ls", { settings = { Lua = { ... } } })
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(args)
@@ -93,9 +96,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "<leader>ca", function() vim.lsp.buf.code_action() end, opts)
 		vim.keymap.set("n", "<leader>rn", function() vim.lsp.buf.rename() end, opts)
 		vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end, opts)
-		vim.keymap.set("n", "<leader>ff", function()
-			vim.lsp.buf.format { async = true }
-		end, {})
 	end
 })
 

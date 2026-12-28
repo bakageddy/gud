@@ -37,8 +37,8 @@ local config = {
 			normal = { c = { fg = colors.fg, bg = colors.bg } },
 			inactive = { c = { fg = colors.fg, bg = colors.bg } },
 		},
+		globalstatus = true,
 	},
-	globalstatus = true,
 	sections = {
 		-- these are to remove the defaults
 		lualine_a = {},
@@ -52,7 +52,7 @@ local config = {
 	inactive_sections = {
 		-- these are to remove the defaults
 		lualine_a = {},
-		lualine_v = {},
+		lualine_b = {},
 		lualine_y = {},
 		lualine_z = {},
 		lualine_c = {},
@@ -148,7 +148,7 @@ ins_left {
 	-- Lsp server name .
 	function()
 		local msg = 'No Active Lsp'
-		local buf_ft = vim.api.nvim_buf_get_option(0, 'filetype')
+		local buf_ft = vim.bo[0].filetype
 		local clients = vim.lsp.get_clients()
 		if next(clients) == nil then
 			return msg
