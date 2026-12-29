@@ -29,7 +29,7 @@ conform.setup({
 		css = { "prettierd" },
 		json = { "prettierd" },
 		yaml = { "prettierd" },
-		markdown = { "injected" },
+		markdown = { "prettierd" },
 	},
 	default_format_opts = { lsp_format = "fallback" },
 })

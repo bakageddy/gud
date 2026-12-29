@@ -58,5 +58,6 @@ vim.o.redrawtime = 10000
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 
 vim.cmd [[let g:omni_sql_default_compl_type = 'syntax']]
